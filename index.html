@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пиратская копия колеса.кз</title>
+<meta name="claude:search" content="Учебный сайт объявлений о продаже автомобилей в Казахстане, похожий по устройству на крупные авторынки. Можно искать машины с фильтрами по марке, модели, году, цене и городу, открывать объявления с фото и характеристиками и подавать своё объявление. Светлый бело-синий дизайн с вращающимся колесом в логотипе, новогодней ёлкой и гирляндой, крутящимися колёсами машин и карточками, которые увеличиваются при наведении. Все данные демонстрационные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0f1115);--card:light-dark(#fff,#181b21);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#646a75,#9aa1ad);--line:light-dark(#e3e5ea,#2a2e36);--dark:#1e2633;--brand:#1d64e0;--brand2:light-dark(#1d64e0,#7aa8ff);--soft:light-dark(#eaf1ff,#16213a);--ok:light-dark(#1d7a47,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:transform .2s}
+.btn:hover{background:#1752bb;transform:scale(1.05)}
+.btn:active{transform:scale(.95)}
+.cta{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 8px #1d64e033}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes road{to{background-position:-80px 0}}
+.logo svg{animation:spin 6s linear infinite}
+.wh{transform-box:fill-box;transform-origin:center}
+.heroart .wh{animation:spin 1s linear infinite}
+.card:hover .wh,.row:hover .wh,.gal .wh{animation:spin 1.4s linear infinite}
+.road{height:6px;background:repeating-linear-gradient(90deg,var(--brand) 0 40px,transparent 40px 80px);animation:road 1s linear infinite;margin-top:28px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brand)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:8px;color:var(--mute);font-weight:600}
+nav a:hover,nav a.on{color:var(--brand2);background:var(--soft)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;text-align:center;margin-left:4px}
+.view{display:none;padding:24px 0 48px}.view.on{display:block}
+#v-home{padding-top:0}
+.hero{background:var(--soft);color:var(--ink);padding:28px 0 0}
+.hero h1 span{color:var(--brand)}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+.hero p{margin:0 0 20px;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.sbox{box-shadow:0 6px 24px #1d64e01f;background:var(--card);color:var(--ink);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sbox .wide{grid-column:span 3}
+.pair{display:flex;gap:6px}
+.heroart svg{width:100%;height:auto;display:block}
+h2{font-size:26px;line-height:1.15;margin:32px 0 14px;letter-spacing:-.01em}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.brands button{transition:transform .2s;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.brands button:hover{border-color:var(--brand);transform:scale(1.06)}
+.brands small{color:var(--mute);font-weight:400}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;color:var(--mute)}
+.stats b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s}
+.card:hover{border-color:var(--brand);transform:scale(1.04);box-shadow:0 10px 30px #0003;z-index:2}
+.pic svg,.pic img{transition:transform .4s}.card:hover .pic>*{transform:scale(1.08)}
+.pic{aspect-ratio:16/10;background:#dfe3e8;display:block;overflow:hidden}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .in{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ttl{font-weight:700}
+.price{font-weight:800;font-size:19px}
+.meta{color:var(--mute);font-size:14px}
+.hot{position:absolute;top:10px;left:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
+.fav{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer}
+.fav{transition:transform .2s}.fav:hover{transform:scale(1.15)}.fav.on{background:var(--brand);color:#fff}
+.slayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;position:sticky;top:80px}
+.filters label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.chk{display:flex!important;align-items:center;gap:10px;color:var(--ink)!important;min-height:44px}
+.chk input{width:22px;min-height:22px;height:22px}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rbar h1{font-size:26px;margin:0;line-height:1.15}
+.rbar select{width:auto}
+.row{transition:transform .25s;display:grid;grid-template-columns:240px minmax(0,1fr) auto;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;position:relative}
+.row:hover{border-color:var(--brand);transform:scale(1.015)}
+.row .pic{border-radius:10px}
+.row .ttl{font-size:18px;color:var(--brand2)}
+.row .side{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:8px}
+.row .fav{position:static;background:var(--bg);color:var(--mute)}
+.row .fav.on{background:var(--brand);color:#fff}
+.desc{font-size:14px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pages{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.pages button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.pages button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{background:var(--card);border-radius:14px;padding:40px;text-align:center;color:var(--mute)}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:8px}
+.crumbs a:hover{color:var(--brand)}
+.adhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.adhead h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0}
+.alayout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}
+.gal{position:relative;border-radius:14px;overflow:hidden;background:#dfe3e8}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/10}
+.slides svg,.slides img{width:100%;height:100%;object-fit:cover;display:block}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.gprev{left:10px}.gnext{right:10px}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.thumbs button{transition:transform .2s;flex:0 0 96px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#dfe3e8}
+.thumbs button:hover{transform:scale(1.06)}.thumbs button.on{border-color:var(--brand)}
+.thumbs svg,.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.bigprice{font-size:34px;font-weight:800;line-height:1.1}
+.credit{color:var(--brand2);font-weight:700}
+dl.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+dl.specs dt{color:var(--mute)}dl.specs dd{margin:0;font-weight:600}
+.seller{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.stack-btn{display:grid;gap:8px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.calc label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.calc .res{grid-column:1/-1;display:flex;gap:24px;flex-wrap:wrap;padding-top:8px}
+.calc .res b{display:block;font-size:24px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.form label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.form .full{grid-column:1/-1}
+.form .err{border-color:#d93025}
+.preview{display:flex;gap:8px;flex-wrap:wrap}
+.preview img{width:120px;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.note{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;display:none;max-width:90vw}
+footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line);padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* новогоднее */
+.tinsel{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cpath d='M0 2 Q15 16 30 2 T60 2' fill='none' stroke='%23ffd000' stroke-width='5' stroke-dasharray='1 3'/%3E%3Cpath d='M0 3 Q15 15 30 3 T60 3' fill='none' stroke='%23e53935' stroke-width='2'/%3E%3C/svg%3E") repeat-x;position:absolute;left:0;right:0;bottom:-14px;pointer-events:none}
+.bulbs{position:absolute;left:0;right:0;bottom:-22px;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none;overflow:hidden}
+.bulbs i{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px var(--c);animation:blink 1.4s ease-in-out infinite var(--d)}
+@keyframes blink{50%{opacity:.25;box-shadow:none}}
+.hat{position:absolute;width:26px;left:14px;top:-4px;transform:rotate(-18deg);z-index:2}
+.heroart{position:relative}
+.tree{width:62%;display:block;margin:0 0 0 auto;max-height:360px}
+.star{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.balls circle{animation:blink 2s ease-in-out infinite}.balls circle:nth-child(2n){animation-delay:.7s}
+.herocar{position:absolute;left:0;bottom:-6px;width:60%}
+.herocar img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 10px #0004)}.herocar{bottom:10px}
+.toys{position:absolute;inset:-28px 0 auto 0;height:0}
+.toys span{position:absolute;left:var(--x);top:0;width:2px;height:var(--l);background:#8a94a688;transform-origin:top;animation:swing 3s ease-in-out infinite alternate var(--d)}
+.toys span::after{content:'';position:absolute;left:-11px;bottom:-22px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9,var(--c) 45%)}
+@keyframes swing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 4px #1d64e077;animation:fall var(--d) linear infinite var(--w)}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.tag-super{background:#14181f;color:#fff}.tag-retro{background:#6b4a32;color:#fff}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.sh a{font-size:16px;color:var(--brand2);font-weight:700}
+@media(max-width:900px){.hgrid,.slayout,.alayout{grid-template-columns:minmax(0,1fr)}.heroart{display:none}.filters{position:static}.row{grid-template-columns:minmax(0,1fr)}.row .side{flex-direction:row;align-items:center;text-align:left}}
+@media(max-width:700px){header .wrap{padding-top:8px;gap:8px}.logo{flex:1;font-size:16px}nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}nav a{white-space:nowrap;flex:none}.hide-s{display:none}}
+@media(max-width:600px){.sbox,.form,.calc{grid-template-columns:minmax(0,1fr)}.sbox .wide{grid-column:auto}nav a{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home" style="position:relative" aria-label="Пиратская копия колеса.кз — на главную">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d64e0"/><circle cx="20" cy="20" r="13" fill="#0e2f6b"/><circle cx="20" cy="20" r="9" fill="#fff"/><path d="M20 11v18M11 20h18M13.6 13.6l12.8 12.8M26.4 13.6L13.6 26.4" stroke="#1d64e0" stroke-width="2.2"/><circle cx="20" cy="20" r="3.5" fill="#0e2f6b"/></svg>
+    <svg class="hat" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26 Q14 2 34 8 L30 26 Z" fill="#e53935"/><rect x="2" y="23" width="32" height="7" rx="3.5" fill="#fff"/><circle cx="35" cy="8" r="4.5" fill="#fff"/></svg>
+    <span>Пиратская копия <b style="color:var(--brand2)">колеса.кз</b></span>
+  </a>
+  <nav>
+    <a href="#home" data-v="home">Главная</a>
+    <a href="#search" data-v="search">Легковые</a>
+    <a href="#fav" data-v="fav">Избранное<span class="badge" id="favCount">0</span></a>
+    <a href="#my" data-v="my">Мои объявления</a>
+  </nav>
+  <a class="btn cta" href="#sell">+ Подать<span class="hide-s">&nbsp;объявление</span></a>
+</div><div class="tinsel" aria-hidden="true"></div><div class="bulbs" aria-hidden="true" id="bulbs"></div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap hgrid">
+    <div>
+      <h1>Купить и продать авто <span>в Казахстане</span></h1>
+      <p>Новые и подержанные машины от частных продавцов и салонов во всех городах страны.</p>
+      <form class="sbox" id="hform">
+        <select id="h-brand" aria-label="Марка"></select>
+        <select id="h-model" aria-label="Модель"></select>
+        <select id="h-city" aria-label="Город"></select>
+        <div class="pair"><input id="h-ymin" type="number" inputmode="numeric" placeholder="Год от"><input id="h-ymax" type="number" inputmode="numeric" placeholder="до"></div>
+        <div class="pair"><input id="h-pmin" type="number" inputmode="numeric" placeholder="₸ от"><input id="h-pmax" type="number" inputmode="numeric" placeholder="до"></div>
+        <button class="btn" id="h-go" type="submit">Показать</button>
+      </form>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="heroart"><div class="toys" aria-hidden="true"><span style="--x:4%;--l:40px;--c:#e53935;--d:0s"></span><span style="--x:22%;--l:80px;--c:#ffd000;--d:0.6s"></span><span style="--x:78%;--l:60px;--c:#1e88e5;--d:0.3s"></span><span style="--x:94%;--l:30px;--c:#ffffff;--d:0.9s"></span></div><svg class="tree" viewBox="0 0 300 330" role="img" aria-label="Новогодняя ёлка">
+      <polygon points="150,22 158,40 178,40 162,51 168,70 150,59 132,70 138,51 122,40 142,40" fill="#ffd000" class="star"/>
+      <polygon points="150,55 95,135 205,135" fill="#1f7a3f"/><polygon points="150,95 75,195 225,195" fill="#1a6b37"/><polygon points="150,150 55,265 245,265" fill="#155c2f"/>
+      <rect x="135" y="265" width="30" height="30" fill="#6b4a32"/>
+      <path d="M110 120 Q150 140 192 118 M92 178 Q150 205 212 175 M72 245 Q150 280 232 240" fill="none" stroke="#ffd000" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <g class="balls"><circle cx="130" cy="110" r="8" fill="#e53935"/><circle cx="172" cy="122" r="8" fill="#1e88e5"/><circle cx="110" cy="170" r="9" fill="#ffd000"/><circle cx="160" cy="185" r="9" fill="#e53935"/><circle cx="200" cy="168" r="8" fill="#ffffff"/><circle cx="90" cy="238" r="10" fill="#1e88e5"/><circle cx="140" cy="250" r="10" fill="#ffd000"/><circle cx="190" cy="248" r="10" fill="#e53935"/><circle cx="215" cy="232" r="8" fill="#ffffff"/></g>
+      <rect x="60" y="275" width="44" height="40" rx="3" fill="#e53935"/><rect x="78" y="275" width="8" height="40" fill="#ffd000"/><rect x="196" y="282" width="50" height="33" rx="3" fill="#1e88e5"/><rect x="216" y="282" width="8" height="33" fill="#ffd000"/><rect x="108" y="290" width="34" height="25" rx="3" fill="#ffd000"/><rect x="121" y="290" width="7" height="25" fill="#e53935"/>
+    </svg><div class="herocar" id="heroart"></div></div>
+  </div><div class="road" aria-hidden="true"></div></div>
+  <div class="wrap">
+    <h2>Популярные марки</h2>
+    <div class="brands" id="brands"></div>
+    <h2 class="sh">Суперкары <a href="#search" data-cat="super">Все суперкары</a></h2>
+    <div class="grid" id="superGrid"></div>
+    <h2 class="sh">Ретро и винтажные автомобили <a href="#search" data-cat="retro">Все ретро</a></h2>
+    <div class="grid" id="retroGrid"></div>
+    <h2>Горячие предложения</h2>
+    <div class="grid" id="hotGrid"></div>
+    <h2>Свежие объявления</h2>
+    <div class="grid" id="newGrid"></div>
+    <p style="margin-top:18px"><a class="btn ghost" href="#search">Смотреть все объявления</a></p>
+  </div>
+</section>
+
+<section class="view" id="v-search"><div class="wrap slayout">
+  <details class="filters-wrap" open>
+    <summary class="btn ghost" style="width:100%;margin-bottom:10px">Фильтры</summary>
+    <form class="filters" id="sform">
+      <label>Поиск по тексту<input id="s-q" type="search" placeholder="Например, Camry"></label>
+      <label>Марка<select id="s-brand"></select></label>
+      <label>Модель<select id="s-model"></select></label>
+      <label>Город<select id="s-city"></select></label>
+      <label>Год выпуска<div class="pair"><input id="s-ymin" type="number" inputmode="numeric" placeholder="от"><input id="s-ymax" type="number" inputmode="numeric" placeholder="до"></div></label>
+      <label>Цена, ₸<div class="pair"><input id="s-pmin" type="number" inputmode="numeric" placeholder="от"><input id="s-pmax" type="number" inputmode="numeric" placeholder="до"></div></label>
+      <label>Пробег до, км<input id="s-mil" type="number" inputmode="numeric" placeholder="Любой"></label>
+      <label>Категория<select id="s-cat"><option value="">Все автомобили</option><option value="super">Суперкары</option><option value="retro">Ретро и винтаж</option></select></label>
+      <label>Кузов<select id="s-body"></select></label>
+      <label>Коробка передач<select id="s-trans"></select></label>
+      <label>Топливо<select id="s-fuel"></select></label>
+      <label>Привод<select id="s-drive"></select></label>
+      <label class="chk"><input id="s-cust" type="checkbox">Растаможен в Казахстане</label>
+      <button class="btn ghost" type="button" id="s-reset">Сбросить фильтры</button>
+    </form>
+  </details>
+  <div>
+    <div class="rbar"><h1 id="rcount">Объявления</h1>
+      <select id="s-sort" aria-label="Сортировка">
+        <option value="new">Сначала новые</option><option value="cheap">Сначала дешевле</option><option value="dear">Сначала дороже</option><option value="year">Год: новее</option><option value="mil">Пробег: меньше</option>
+      </select></div>
+    <div id="results"></div>
+    <div class="pages" id="pages"></div>
+  </div>
+</div></section>
+
+<section class="view" id="v-ad"><div class="wrap" id="adBox"></div></section>
+
+<section class="view" id="v-sell"><div class="wrap">
+  <h1 style="font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 6px">Подать объявление</h1>
+  <p class="note" style="margin:0 0 18px">Объявление сохраняется в этом браузере и сразу появляется в поиске.</p>
+  <form class="panel form" id="pform" novalidate>
+    <label>Марка *<select id="p-brand" required></select></label>
+    <label>Модель *<select id="p-model" required></select></label>
+    <label>Год выпуска *<input id="p-year" type="number" inputmode="numeric" min="1980" max="2027" required></label>
+    <label>Цена, ₸ *<input id="p-price" type="number" inputmode="numeric" min="100000" required></label>
+    <label>Пробег, км *<input id="p-mil" type="number" inputmode="numeric" min="0" required></label>
+    <label>Объём двигателя, л<input id="p-eng" type="number" step="0.1" min="0.6" max="8" placeholder="2.5"></label>
+    <label>Кузов<select id="p-body"></select></label>
+    <label>Коробка передач<select id="p-trans"></select></label>
+    <label>Топливо<select id="p-fuel"></select></label>
+    <label>Привод<select id="p-drive"></select></label>
+    <label>Цвет<select id="p-color"></select></label>
+    <label>Город *<select id="p-city" required></select></label>
+    <label class="chk"><input id="p-cust" type="checkbox" checked>Растаможен в Казахстане</label>
+    <label class="chk"><input id="p-right" type="checkbox">Руль справа</label>
+    <label class="full">Описание<textarea id="p-desc" placeholder="Состояние, комплектация, история обслуживания"></textarea></label>
+    <label class="full">Фотографии (до 6)<input id="p-photos" type="file" accept="image/*" multiple></label>
+    <div class="preview full" id="p-prev"></div>
+    <label>Ваше имя *<input id="p-name" autocomplete="name" required></label>
+    <label>Телефон *<input id="p-phone" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
+    <div style="display:flex;align-items:end"><button class="btn" type="submit" style="width:100%">Опубликовать</button></div>
+    <p class="note full" id="p-msg" style="margin:0"></p>
+  </form>
+</div></section>
+
+<section class="view" id="v-fav"><div class="wrap"><h1 style="font-size:32px;margin:0 0 16px">Избранное</h1><div class="grid" id="favGrid"></div></div></section>
+<section class="view" id="v-my"><div class="wrap"><h1 style="font-size:32px;margin:0 0 16px">Мои объявления</h1><div class="grid" id="myGrid"></div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">Пиратская копия колеса.кз</b> — учебный проект, не настоящий сайт. Все объявления, продавцы и телефоны вымышлены.</div>
+  <div>Демонстрационные данные, 2026 · фото машин с Flickr, авторы указаны в объявлениях</div>
+</div></footer>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Math.round(n).toLocaleString('ru-RU');
+const money=n=>num(n)+' ₸';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+
+const CITIES=['Алматы','Астана','Шымкент','Караганда','Актобе','Атырау','Усть-Каменогорск','Павлодар','Тараз','Костанай','Семей','Актау','Кызылорда','Уральск','Петропавловск','Туркестан'];
+// [модель, кузов, цена нового в ₸, объём, полный привод?]
+const BRANDS={
+ 'Toyota':[['Camry','sedan',17.5e6,2.5],['Corolla','sedan',12e6,1.6],['RAV4','suv',18e6,2.0,1],['Land Cruiser Prado','suv',32e6,4.0,1],['Land Cruiser 200','suv',45e6,4.6,1]],
+ 'Hyundai':[['Accent','sedan',8.5e6,1.6],['Elantra','sedan',10.5e6,2.0],['Sonata','sedan',14e6,2.5],['Tucson','suv',14.5e6,2.0,1],['Santa Fe','suv',19e6,2.5,1]],
+ 'Kia':[['Rio','sedan',8e6,1.6],['K5','sedan',14e6,2.5],['Sportage','suv',14e6,2.0,1],['Sorento','suv',19e6,2.5,1]],
+ 'Chevrolet':[['Cobalt','sedan',6.5e6,1.5],['Nexia','sedan',6.2e6,1.5],['Malibu','sedan',11e6,2.0],['Tracker','suv',9e6,1.2]],
+ 'Lada':[['Granta','sedan',5e6,1.6],['Vesta','sedan',6.8e6,1.6],['Niva Legend','suv',6e6,1.7,1],['2107','sedan',3e6,1.6]],
+ 'Lexus':[['RX 350','suv',33e6,3.5,1],['LX 570','suv',55e6,5.7,1],['ES 250','sedan',25e6,2.5]],
+ 'Volkswagen':[['Polo','sedan',8.5e6,1.6],['Passat','sedan',13e6,1.8],['Tiguan','suv',16e6,2.0,1]],
+ 'Mercedes-Benz':[['E 200','sedan',30e6,2.0],['S 500','sedan',65e6,4.0],['GLE 450','suv',48e6,3.0,1]],
+ 'BMW':[['520i','sedan',28e6,2.0],['X5','suv',45e6,3.0,1],['330i','sedan',24e6,2.0]],
+ 'Nissan':[['Almera','sedan',6e6,1.6],['Qashqai','suv',11e6,2.0],['X-Trail','suv',14e6,2.5,1]],
+ 'Audi':[['A6','sedan',28e6,2.0],['Q7','suv',42e6,3.0,1]],
+ 'Mitsubishi':[['Pajero','suv',20e6,3.0,1],['Outlander','suv',15e6,2.4,1],['Lancer','sedan',7e6,1.6]],
+ 'Haval':[['Jolion','suv',9.5e6,1.5],['H6','suv',12e6,2.0,1]],
+ 'Chery':[['Tiggo 7 Pro','suv',10.5e6,1.5],['Tiggo 4','hatch',8e6,1.5]],
+ 'Honda':[['Civic','sedan',11e6,1.8],['CR-V','suv',16e6,2.4,1],['Fit','hatch',6e6,1.3]]
+};
+const BODY={sedan:'Седан',suv:'Внедорожник',hatch:'Хэтчбек',coupe:'Купе'};
+// [марка, модель, кузов, год, цена, объём, привод, топливо, кпп, пробег, цвет, город, категория, описание]
+const SPECIAL=[
+ ['Ferrari','488 GTB','coupe',2019,128e6,3.9,'Задний','Бензин','Робот',14200,'Красный','Алматы','super','Официальный автомобиль, полная история обслуживания. Карбоновый пакет, керамические тормоза. Хранится в тёплом гараже.'],
+ ['Lamborghini','Huracán','coupe',2020,139e6,5.2,'Полный','Бензин','Робот',9800,'Зелёный','Астана','super','Атмосферный V10, 610 л. с. Один владелец, без ДТП. Зимой не эксплуатировался.'],
+ ['Porsche','911 Turbo S','coupe',2022,112e6,3.7,'Полный','Бензин','Робот',7600,'Серый','Алматы','super','650 л. с., разгон до 100 км/ч за 2,7 с. Спортивный выхлоп, пакет Sport Chrono.'],
+ ['McLaren','720S','coupe',2019,145e6,4.0,'Задний','Бензин','Робот',11300,'Синий','Алматы','super','Двери «крылья бабочки», 720 л. с. Свежее ТО у дилера в Дубае, растаможен.'],
+ ['Nissan','GT-R','coupe',2017,42e6,3.8,'Полный','Бензин','Робот',38000,'Белый','Шымкент','super','Легендарная «Годзилла». Стоковое состояние, все ТО по регламенту.'],
+ ['Audi','R8','coupe',2018,68e6,5.2,'Полный','Бензин','Робот',21500,'Чёрный','Астана','super','V10 Plus, керамика, лазерные фары. Обмен на внедорожник не интересует.'],
+ ['ГАЗ','21 «Волга»','sedan',1962,9.5e6,2.4,'Задний','Бензин','Механика',87000,'Бежевый','Караганда','retro','Полная реставрация в 2022 году, родной двигатель и хромированный олень на капоте. Участник выставок ретро-автомобилей.'],
+ ['ГАЗ','24 «Волга»','sedan',1985,4.2e6,2.4,'Задний','Бензин','Механика',112000,'Чёрный','Павлодар','retro','Чёрная «двадцатьчетвёрка» в родной краске. Сохранившийся оригинальный салон.'],
+ ['Москвич','412','sedan',1978,2.6e6,1.5,'Задний','Бензин','Механика',64000,'Красный','Усть-Каменогорск','retro','Дедушкин «Москвич» на ходу. Гаражное хранение, документы в порядке.'],
+ ['Chevrolet','Bel Air','coupe',1957,26e6,4.6,'Задний','Бензин','Автомат',53000,'Бордовый','Алматы','retro','Американская классика 1957 года, двухцветный кузов, хром. Привезён из Калифорнии.'],
+ ['Ford','Mustang','coupe',1967,31e6,4.7,'Задний','Бензин','Механика',72000,'Синий','Астана','retro','Первое поколение, V8. Рестомод: новые тормоза и подвеска, внешность сохранена.'],
+ ['Volkswagen','Käfer (Жук)','hatch',1965,8.9e6,1.2,'Задний','Бензин','Механика',99000,'Синий','Костанай','retro','Немецкий «Жук» с оппозитным двигателем сзади. Отличный кандидат для фотосессий и свадеб.'],
+ ['Mercedes-Benz','280 SL (W113)','coupe',1969,48e6,2.8,'Задний','Бензин','Автомат',81000,'Белый','Алматы','retro','«Пагода» с жёстким и мягким верхом. Коллекционное состояние, сертификат подлинности.']
+];
+const TRANS=['Автомат','Механика','Вариатор','Робот'];
+const FUEL=['Бензин','Дизель','Гибрид','Газ-бензин','Электро'];
+const DRIVE=['Передний','Полный','Задний'];
+const COLORS=[['Белый','#eeeeec'],['Чёрный','#1d1f22'],['Серебристый','#b8bcc2'],['Серый','#6f747b'],['Синий','#1f4fa8'],['Красный','#b3261e'],['Бордовый','#6b1d2a'],['Коричневый','#6b4a32'],['Зелёный','#2f5d45'],['Бежевый','#d9c7a4']];
+const NAMES=['Ерлан','Айгерим','Данияр','Асель','Нурлан','Мадина','Арман','Жанна','Тимур','Алия','Бауыржан','Сергей','Ольга','Руслан','Динара','Автосалон «Дала Моторс»','Автоцентр «Шыңғыс»'];
+const DESCS=['Машина в отличном состоянии, один хозяин. Обслуживалась у официального дилера, все чеки есть.','Не бита, не крашена. Зимняя резина в подарок. Торг у капота.','Срочно продаю в связи с переездом. Состояние хорошее, вложений не требует.','Полная комплектация: кожаный салон, камера заднего вида, подогрев сидений. Возможен обмен.','Свежее ТО, заменены масло и все фильтры. Ездила аккуратно, по городу.','Есть небольшие сколы по кузову, технически исправна. Рассмотрю кредит через банк.','Пригнана из Кореи, растаможена, учёт сделан. Покажу в любое время.'];
+
+let seed=20261220;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const range=(a,b)=>Math.floor(a+rnd()*(b-a+1));
+const today=new Date();const Y=today.getFullYear();
+
+function demo(){
+ const out=[],bw=['Toyota','Toyota','Toyota','Hyundai','Hyundai','Kia','Chevrolet','Chevrolet','Lada','Lexus','Volkswagen','Mercedes-Benz','BMW','Nissan','Audi','Mitsubishi','Haval','Chery','Honda'];
+ const cw=[...CITIES,'Алматы','Алматы','Алматы','Астана','Астана','Шымкент'];
+ for(let i=0;i<84;i++){
+  const brand=pick(bw),m=pick(BRANDS[brand]);
+  const cn=brand==='Haval'||brand==='Chery';
+  const year=cn?range(2021,2026):range(2004,2026);
+  const age=Math.max(0,Y-year);
+  const price=Math.round(m[2]*Math.pow(.89,age)*(.88+rnd()*.24)/50000)*50000;
+  const mileage=age===0?range(0,30)*100:Math.round(age*range(9,24)*1000/500)*500;
+  const manual=['Lada','Chevrolet'].includes(brand)&&rnd()<.5;
+  const fuel=m[1]==='suv'&&m[3]>=2.8&&rnd()<.35?'Дизель':(['Toyota','Lexus','Honda'].includes(brand)&&rnd()<.15?'Гибрид':(rnd()<.06?'Газ-бензин':'Бензин'));
+  const col=pick(COLORS);
+  const d=new Date(today);d.setDate(d.getDate()-range(0,13));d.setHours(range(8,22),range(0,59));
+  out.push({id:1000+i,brand,model:m[0],body:m[1],year,price,mileage,engine:m[3],
+   trans:manual?'Механика':(cn&&rnd()<.5?'Робот':(brand==='Nissan'||brand==='Mitsubishi'?'Вариатор':'Автомат')),
+   fuel,drive:m[4]?'Полный':(['BMW','Mercedes-Benz'].includes(brand)?'Задний':'Передний'),
+   color:col[0],hex:col[1],city:pick(cw),custom:rnd()>.07,right:brand==='Toyota'&&rnd()<.08,
+   date:d.getTime(),views:range(40,2400),hot:rnd()<.14,seller:pick(NAMES),
+   phone:'+7 7'+pick(['00','01','02','05','07','47','71','77'])+' 000 '+String(range(10,99))+' '+String(range(10,99)),
+   desc:pick(DESCS)+' '+pick(DESCS),photos:[]});
+ }
+ return out;
+}
+const DEMO=demo();
+SPECIAL.forEach((x,i)=>{const col=COLORS.find(c=>c[0]===x[10])||COLORS[0];const d=new Date(today);d.setDate(d.getDate()-(i%6));d.setHours(10+i%10,(i*7)%60);
+ DEMO.push({id:2000+i,brand:x[0],model:x[1],body:x[2],year:x[3],price:x[4],engine:x[5],drive:x[6],fuel:x[7],trans:x[8],mileage:x[9],color:x[10],hex:col[1],city:x[11],cat:x[12],desc:x[13],
+  custom:true,right:false,date:d.getTime(),views:1500+i*431,hot:false,seller:x[12]==='super'?'Автосалон «Дала Моторс»':pick(NAMES.slice(0,15)),phone:'+7 777 000 '+(20+i)+' '+(40+i),photos:[]});
+ const m=BRANDS[x[0]]||(BRANDS[x[0]]=[]);if(!m.some(q=>q[0]===x[1]))m.push([x[1],x[2],x[4],x[5],x[6]==='Полный'?1:0,1])});
+let mine=store.get('zh_ads',[]);
+let favs=new Set(store.get('zh_fav',[]));
+const all=()=>[...mine,...DEMO];
+const byId=id=>all().find(a=>a.id===id);
+
+/* ---------- рисунок машины ---------- */
+const SHAPES={
+ sedan:{b:'M22 138 L24 118 Q26 106 46 103 L98 98 L128 74 Q136 68 150 68 L206 68 Q220 68 232 78 L256 98 L286 104 Q300 108 300 122 L300 138 Z',w:['M106 98 L132 77 Q138 73 150 73 L176 73 L176 98 Z','M182 73 L204 73 Q216 73 226 82 L244 98 L182 98 Z'],d:179},
+ suv:{b:'M22 140 L22 112 Q24 98 44 96 L82 92 L104 62 Q110 54 124 54 L250 54 Q264 54 270 66 L286 92 Q300 96 300 112 L300 140 Z',w:['M90 92 L110 64 Q114 59 124 59 L170 59 L170 92 Z','M176 59 L228 59 L228 92 L176 92 Z','M234 59 L250 59 Q260 59 265 68 L278 92 L234 92 Z'],d:173},
+ hatch:{b:'M26 138 L26 118 Q28 104 48 102 L92 98 L122 70 Q130 64 144 64 L238 64 Q252 64 258 76 L272 104 Q290 108 292 122 L292 138 Z',w:['M100 98 L126 72 Q131 68 142 68 L180 68 L180 98 Z','M186 68 L236 68 Q246 68 250 76 L262 98 L186 98 Z'],d:183}
+};
+const BGS=[['#cfe3f5','#eef4fa','#b9c2cc'],['#f6d9b8','#fbeee0','#a89d90'],['#2b3040','#41475a','#1c1f27'],['#dfe6dc','#f3f5f1','#a7ad9f']];
+function car(a,v=0){
+ const s=SHAPES[a.body]||SHAPES.sedan,bare=v<0;v=Math.max(v,0);const bg=BGS[(a.id+v)%4],flip=v%2===1,id='g'+a.id+'_'+v;
+ const wheel=x=>`<g class="wh"><circle cx="${x}" cy="140" r="24" fill="#16171a"/><circle cx="${x}" cy="140" r="14" fill="#c4c8ce"/><path d="M${x} 127v26M${x-13} 140h26M${x-9} 131l18 18M${x+9} 131l-18 18" stroke="#6b7078" stroke-width="3"/><circle cx="${x}" cy="140" r="5" fill="#6b7078"/></g>`;
+ return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(a.brand+' '+a.model)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+ ${bare?'':`<rect width="320" height="200" fill="url(#${id})"/><rect y="150" width="320" height="50" fill="${bg[2]}"/>`}
+ <g transform="${flip?'translate(320 0) scale(-1 1)':''} ${v===2?'translate(-40 -30) scale(1.25)':''}">
+ <ellipse cx="161" cy="164" rx="140" ry="9" fill="#000" opacity=".28"/>
+ <path d="${s.b}" fill="${a.hex}" stroke="#0000004d"/><path d="${s.b}" fill="url(#${id}s)"/>
+ ${s.w.map(w=>`<path d="${w}" fill="#2c3440" opacity=".88"/>`).join('')}
+ <path d="M${s.d} 100 V136" stroke="#00000040"/><rect x="${s.d-28}" y="110" width="12" height="3" rx="1.5" fill="#00000055"/><rect x="${s.d+14}" y="110" width="12" height="3" rx="1.5" fill="#00000055"/>
+ <path d="M288 112 h10 v8 h-12 Z" fill="#fff6c9"/>${a.plate?`<text x="${s.d+4}" y="92" font-size="11" font-weight="800" fill="#111" font-family="Manrope,sans-serif" letter-spacing="2">LEXUS</text>`:''}<path d="M24 114 h8 v10 h-9 Z" fill="#d63a2a"/>
+ ${wheel(78)}${wheel(244)}</g></svg>`;
+}
+const PHOTOS={"Hyundai Accent": [{"f": "img/hyundai-accent-1.jpg", "author": "Silver Fox Carspotting", "url": "https://www.flickr.com/photos/198145513@N07/55698846135/"}, {"f": "img/hyundai-accent-2.jpg", "author": "crash71100", "url": "https://www.flickr.com/photos/152930510@N02/55630619979/"}], "Hyundai Sonata": [{"f": "img/hyundai-sonata-1.jpg", "author": "T & L Automobile Photography", "url": "https://www.flickr.com/photos/191829166@N02/55684245797/"}, {"f": "img/hyundai-sonata-2.jpg", "author": "saganski2137", "url": "https://www.flickr.com/photos/202895113@N04/55679731391/"}], "Hyundai Tucson": [{"f": "img/hyundai-tucson-1.jpg", "author": "D70", "url": "https://www.flickr.com/photos/d70w7/55696972693/"}, {"f": "img/hyundai-tucson-2.jpg", "author": "MilanWH", "url": "https://www.flickr.com/photos/48535413@N06/55660884239/"}], "Kia Rio": [{"f": "img/kia-rio-1.jpg", "author": "T & L Automobile Photography", "url": "https://www.flickr.com/photos/191829166@N02/55698463283/"}, {"f": "img/kia-rio-2.jpg", "author": "crash71100", "url": "https://www.flickr.com/photos/152930510@N02/55648480272/"}], "Kia K5": [{"f": "img/kia-k5-1.jpg", "author": "splattergraphics", "url": "https://www.flickr.com/photos/splattergraphics/55181162549/"}], "Kia Sportage": [{"f": "img/kia-sportage-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55684111593/"}, {"f": "img/kia-sportage-2.jpg", "author": "Silver Fox Carspotting", "url": "https://www.flickr.com/photos/198145513@N07/55601760545/"}], "Chevrolet Cobalt": [{"f": "img/chevrolet-cobalt-1.jpg", "author": "DieselDucy", "url": "https://www.flickr.com/photos/dieselducy/54872548252/"}], "Chevrolet Nexia": [{"f": "img/chevrolet-nexia-2.jpg", "author": "crash71100", "url": "https://www.flickr.com/photos/152930510@N02/55628128179/"}], "Chevrolet Malibu": [{"f": "img/chevrolet-malibu-1.jpg", "author": "jimmywayne", "url": "https://www.flickr.com/photos/auvet/55712629053/"}, {"f": "img/chevrolet-malibu-2.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/55678230534/"}], "Chevrolet Tracker": [{"f": "img/chevrolet-tracker-1.jpg", "author": "Joachim_Hofmann", "url": "https://www.flickr.com/photos/102604676@N07/55700852050/"}, {"f": "img/chevrolet-tracker-2.jpg", "author": "Joachim_Hofmann", "url": "https://www.flickr.com/photos/102604676@N07/55700452951/"}], "Lada Granta": [{"f": "img/lada-granta-1.jpg", "author": "senatorrr08", "url": "https://www.flickr.com/photos/ps_photo_senya/54158393555/"}, {"f": "img/lada-granta-2.jpg", "author": "senatorrr08", "url": "https://www.flickr.com/photos/ps_photo_senya/54158394530/"}], "Lada Vesta": [{"f": "img/lada-vesta-1.jpg", "author": "saganski2137", "url": "https://www.flickr.com/photos/202895113@N04/55608967078/"}, {"f": "img/lada-vesta-2.jpg", "author": "saganski2137", "url": "https://www.flickr.com/photos/202895113@N04/55587639528/"}], "Lada Niva Legend": [{"f": "img/lada-niva-1.jpg", "author": "Spottedlaurel", "url": "https://www.flickr.com/photos/7430965@N05/55689235954/"}, {"f": "img/lada-niva-2.jpg", "author": "Spottedlaurel", "url": "https://www.flickr.com/photos/7430965@N05/55689064071/"}], "Lada 2107": [{"f": "img/lada-2107-1.jpg", "author": "CitroenAZU", "url": "https://www.flickr.com/photos/citroenazu/55591443606/"}, {"f": "img/lada-2107-2.jpg", "author": "CitroenAZU", "url": "https://www.flickr.com/photos/citroenazu/55591443601/"}], "Lexus ES 250": [{"f": "img/lexus-es-1.jpg", "author": "Guia do Automóvel", "url": "https://www.flickr.com/photos/144569842@N03/55591433738/"}, {"f": "img/lexus-es-2.jpg", "author": "Guia do Automóvel", "url": "https://www.flickr.com/photos/144569842@N03/55591723575/"}], "Volkswagen Polo": [{"f": "img/vw-polo-1.jpg", "author": "Michael__73", "url": "https://www.flickr.com/photos/bugalski/55717509199/"}, {"f": "img/vw-polo-2.jpg", "author": "Michael__73", "url": "https://www.flickr.com/photos/bugalski/55716322487/"}], "Volkswagen Passat": [{"f": "img/vw-passat-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55704838942/"}, {"f": "img/vw-passat-2.jpg", "author": "saganski2137", "url": "https://www.flickr.com/photos/202895113@N04/55703256787/"}], "Volkswagen Tiguan": [{"f": "img/vw-tiguan-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55704314899/"}, {"f": "img/vw-tiguan-2.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55700644811/"}], "Mercedes-Benz E 200": [{"f": "img/mb-e200-1.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/55668527727/"}, {"f": "img/mb-e200-2.jpg", "author": "saganski2137", "url": "https://www.flickr.com/photos/202895113@N04/55667143964/"}], "Mercedes-Benz S 500": [{"f": "img/mb-s500-1.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/55690946121/"}, {"f": "img/mb-s500-2.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/55680502586/"}], "Mercedes-Benz GLE 450": [{"f": "img/mb-gle-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55699060243/"}, {"f": "img/mb-gle-2.jpg", "author": "bjarkihalldors", "url": "https://www.flickr.com/photos/bjarkih/55547151153/"}], "BMW 520i": [{"f": "img/bmw-520i-1.jpg", "author": "nakhon100", "url": "https://www.flickr.com/photos/8058098@N07/55716019258/"}, {"f": "img/bmw-520i-2.jpg", "author": "nakhon100", "url": "https://www.flickr.com/photos/8058098@N07/55716300730/"}], "BMW X5": [{"f": "img/bmw-x5-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55700752773/"}, {"f": "img/bmw-x5-2.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55684170409/"}], "BMW 330i": [{"f": "img/bmw-330i-2.jpg", "author": "nakhon100", "url": "https://www.flickr.com/photos/8058098@N07/55715919138/"}], "Nissan Almera": [{"f": "img/nissan-almera-1.jpg", "author": "Spottedlaurel", "url": "https://www.flickr.com/photos/7430965@N05/55689468405/"}, {"f": "img/nissan-almera-2.jpg", "author": "Spottedlaurel", "url": "https://www.flickr.com/photos/7430965@N05/55689176318/"}], "Nissan Qashqai": [{"f": "img/nissan-qashqai-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55682117204/"}, {"f": "img/nissan-qashqai-2.jpg", "author": "T & L Automobile Photography", "url": "https://www.flickr.com/photos/191829166@N02/55650746582/"}], "Nissan X-Trail": [{"f": "img/nissan-xtrail-2.jpg", "author": "JON's CARS AND ADVERTS CORNER", "url": "https://www.flickr.com/photos/leicester-vehicle-photography/55611895920/"}], "Audi A6": [{"f": "img/audi-a6-1.jpg", "author": "Adrian Kot", "url": "https://www.flickr.com/photos/junktimers/55705569451/"}, {"f": "img/audi-a6-2.jpg", "author": "Nivek.Old.Gold", "url": "https://www.flickr.com/photos/128691640@N04/55688258270/"}], "Audi Q7": [{"f": "img/audi-q7-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55673106491/"}, {"f": "img/audi-q7-2.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55650588576/"}], "Mitsubishi Pajero": [{"f": "img/mitsu-pajero-1.jpg", "author": "amather3807", "url": "https://www.flickr.com/photos/133176278@N08/55713218147/"}, {"f": "img/mitsu-pajero-2.jpg", "author": "harry_nl", "url": "https://www.flickr.com/photos/harry_nl/55713023110/"}], "Mitsubishi Outlander": [{"f": "img/mitsu-outlander-1.jpg", "author": "crash71100", "url": "https://www.flickr.com/photos/152930510@N02/55633606572/"}, {"f": "img/mitsu-outlander-2.jpg", "author": "crash71100", "url": "https://www.flickr.com/photos/152930510@N02/55633607967/"}], "Haval Jolion": [{"f": "img/haval-jolion-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55704527310/"}, {"f": "img/haval-jolion-2.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55693241441/"}], "Haval H6": [{"f": "img/haval-h6-1.jpg", "author": "harry_nl", "url": "https://www.flickr.com/photos/harry_nl/55189217995/"}, {"f": "img/haval-h6-2.jpg", "author": "D70", "url": "https://www.flickr.com/photos/d70w7/55166117170/"}], "Chery Tiggo 7 Pro": [{"f": "img/chery-tiggo7-1.jpg", "author": "Joachim_Hofmann", "url": "https://www.flickr.com/photos/102604676@N07/55700633594/"}, {"f": "img/chery-tiggo7-2.jpg", "author": "Joachim_Hofmann", "url": "https://www.flickr.com/photos/102604676@N07/55700561338/"}], "Chery Tiggo 4": [{"f": "img/chery-tiggo4-1.jpg", "author": "harry_nl", "url": "https://www.flickr.com/photos/harry_nl/55706022608/"}, {"f": "img/chery-tiggo4-2.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/54375129268/"}], "Honda Civic": [{"f": "img/honda-civic-1.jpg", "author": "T & L Automobile Photography", "url": "https://www.flickr.com/photos/191829166@N02/55716863703/"}, {"f": "img/honda-civic-2.jpg", "author": "Adrian Kot", "url": "https://www.flickr.com/photos/junktimers/55715399028/"}], "Honda CR-V": [{"f": "img/honda-crv-2.jpg", "author": "kschwarz20", "url": "https://www.flickr.com/photos/kschwarz20/55706206400/"}], "Honda Fit": [{"f": "img/honda-fit-1.jpg", "author": "TJ-21", "url": "https://www.flickr.com/photos/26311572@N08/55693981077/"}, {"f": "img/honda-fit-2.jpg", "author": "Richard81MY", "url": "https://www.flickr.com/photos/118913323@N05/55653924866/"}], "Ferrari 488 GTB": [{"f": "img/ferrari-488-1.jpg", "author": "dees_carspotting", "url": "https://www.flickr.com/photos/dees_carspotting/55702482474/"}, {"f": "img/ferrari-488-2.jpg", "author": "dees_carspotting", "url": "https://www.flickr.com/photos/dees_carspotting/55682065530/"}], "McLaren 720S": [{"f": "img/mclaren-720s-1.jpg", "author": "Daryl Chapman Photography", "url": "https://www.flickr.com/photos/darylchapman/55717377612/"}, {"f": "img/mclaren-720s-2.jpg", "author": "Daryl Chapman Photography", "url": "https://www.flickr.com/photos/darylchapman/55717354982/"}], "Nissan GT-R": [{"f": "img/nissan-gtr-1.jpg", "author": "Yann0ff", "url": "https://www.flickr.com/photos/205165480@N02/55712319438/"}], "Audi R8": [{"f": "img/audi-r8-1.jpg", "author": "Adrian Kot", "url": "https://www.flickr.com/photos/junktimers/55711240007/"}, {"f": "img/audi-r8-2.jpg", "author": "Adrian Kot", "url": "https://www.flickr.com/photos/junktimers/55712634060/"}], "ГАЗ 21 «Волга»": [{"f": "img/gaz-21-1.jpg", "author": "Amir Nurgaliyev", "url": "https://www.flickr.com/photos/anurgaliyev/55700919716/"}, {"f": "img/gaz-21-2.jpg", "author": "R.K.C. Photography", "url": "https://www.flickr.com/photos/rkc01/55662999578/"}], "Москвич 412": [{"f": "img/moskvich-412-1.jpg", "author": "DELAVILLE", "url": "https://www.flickr.com/photos/delaville/55655778784/"}], "Chevrolet Bel Air": [{"f": "img/chevy-belair-1.jpg", "author": "Chad Horwedel", "url": "https://www.flickr.com/photos/chorwedel/55713529436/"}, {"f": "img/chevy-belair-2.jpg", "author": "StevenM_61", "url": "https://www.flickr.com/photos/stevenm_61/55710855613/"}], "Ford Mustang": [{"f": "img/ford-mustang-1.jpg", "author": "coconv", "url": "https://www.flickr.com/photos/coconv/55698330800/"}, {"f": "img/ford-mustang-2.jpg", "author": "BonsaiTruck", "url": "https://www.flickr.com/photos/bonsaitruck/55558905201/"}], "Volkswagen Käfer (Жук)": [{"f": "img/vw-kafer-2.jpg", "author": "Schwanzus_Longus", "url": "https://www.flickr.com/photos/mechanicman87/55697531221/"}], "Mercedes-Benz 280 SL (W113)": [{"f": "img/mb-w113-1.jpg", "author": "at1210", "url": "https://www.flickr.com/photos/202785999@N02/55675932886/"}, {"f": "img/mb-w113-2.jpg", "author": "Rutger van der Maar", "url": "https://www.flickr.com/photos/rutgervandermaar/55669631688/"}], "Toyota Camry": [{"f": "img/toyota-camry-2.jpg", "author": "piraetje", "url": "https://www.flickr.com/photos/204512724@N07/55692984076/"}], "Toyota RAV4": [{"f": "img/toyota-rav4-1.jpg", "author": "Jeremy P Perez", "url": "https://www.flickr.com/photos/perezmedia/55602131599/"}], "Toyota Land Cruiser Prado": [{"f": "img/toyota-prado-1.jpg", "author": "songette", "url": "https://www.flickr.com/photos/veduyao/55501939601/"}], "Lexus LX 570": [{"f": "img/lexus-lx-1.jpg", "author": "Kings Chariot – Jacksonville FL", "url": "https://www.flickr.com/photos/kingschariot/55399176242/"}, {"f": "img/lexus-lx-3.jpg", "author": "Kings Chariot – Jacksonville FL", "url": "https://www.flickr.com/photos/kingschariot/55399176427/"}], "Lamborghini Huracán": [{"f": "img/lambo-huracan-3.jpg", "author": "RABIIT", "url": "https://www.flickr.com/photos/rabiit/55715454427/"}], "Porsche 911 Turbo S": [{"f": "img/porsche-911-1.jpg", "author": "at1210", "url": "https://www.flickr.com/photos/202785999@N02/55632930566/"}]};
+const real=a=>(a.photos&&a.photos.length)?a.photos:(PHOTOS[a.brand+' '+a.model]||[]).map(p=>p.f);
+const img=(src,a,i)=>`<img src="${esc(src)}" alt="${esc(a.brand+' '+a.model)}" loading="lazy"${i&&!(a.photos&&a.photos.length)?' style="object-position:center"':''}>`;
+const photo=(a,i=0)=>{const r=real(a);if(!r.length)return car(a,i);const k=(a.id+i)%r.length;return img(r[i?i%r.length:(a.photos&&a.photos.length?0:k)],a)};
+const slides=a=>{const r=real(a);return r.length?r.map(s=>img(s,a)):[0,1,2].map(i=>car(a,i))};
+const credit=a=>{if(a.photos&&a.photos.length)return '';const c=PHOTOS[a.brand+' '+a.model];return c&&c.length?'Фото с Flickr: '+c.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.author||'автор')}</a>`).join(', ')+'. Фото показывает модель, а не конкретную машину из объявления.':''};
+
+/* ---------- форматирование ---------- */
+const ago=t=>{const d=new Date(t),diff=Math.floor((new Date(today).setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);const hm=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});return diff<=0?'Сегодня, '+hm:diff===1?'Вчера, '+hm:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
+const specsLine=a=>[a.year+' г.',BODY[a.body],a.engine?a.engine.toFixed(1)+' л':'',a.fuel,a.trans,num(a.mileage)+' км'].filter(Boolean).join(', ');
+const monthly=(p,first=.2,n=60,rate=.199)=>{const P=p*(1-first),r=rate/12;return P*r/(1-Math.pow(1+r,-n))};
+
+function card(a){
+ return `<article class="card"><a href="#ad-${a.id}" class="pic">${photo(a)}</a>${a.hot?'<span class="hot">Срочно</span>':''}${a.cat?`<span class="hot tag-${a.cat}">${a.cat==='super'?'Суперкар':'Ретро · '+a.year}</span>`:''}
+ <button class="fav${favs.has(a.id)?' on':''}" data-fav="${a.id}" aria-label="В избранное" aria-pressed="${favs.has(a.id)}">♥</button>
+ <a href="#ad-${a.id}" class="in"><span class="ttl">${esc(a.brand)} ${esc(a.model)}</span><span class="price">${money(a.price)}</span>
+ <span class="meta">${a.year} г., ${num(a.mileage)} км</span><span class="meta">${esc(a.city)} · ${ago(a.date)}</span></a></article>`;
+}
+function row(a){
+ return `<article class="row"><a href="#ad-${a.id}" class="pic">${photo(a)}</a>${a.hot?'<span class="hot">Срочно</span>':''}
+ <a href="#ad-${a.id}"><div class="ttl">${esc(a.brand)} ${esc(a.model)}</div><div class="price">${money(a.price)}</div>
+ <div class="meta">${esc(specsLine(a))}${a.custom?'':', не растаможен'}</div><p class="desc">${esc(a.desc)}</p></a>
+ <div class="side"><button class="fav${favs.has(a.id)?' on':''}" data-fav="${a.id}" aria-label="В избранное" aria-pressed="${favs.has(a.id)}">♥</button>
+ <div class="meta">${esc(a.city)}<br>${ago(a.date)}<br>${num(a.views)} просмотров</div></div></article>`;
+}
+
+/* ---------- выпадающие списки ---------- */
+const opts=(list,any)=>(any?`<option value="">${any}</option>`:'')+list.map(o=>Array.isArray(o)?`<option value="${esc(o[0])}">${esc(o[1])}</option>`:`<option>${esc(o)}</option>`).join('');
+const brandList=Object.keys(BRANDS).sort();
+const modelOpts=(b,any)=>opts(b&&BRANDS[b]?BRANDS[b].map(m=>m[0]):[],b?any:'Сначала марку');
+function fillModels(bSel,mSel,any){const keep=mSel.value;mSel.innerHTML=modelOpts(bSel.value,any);mSel.disabled=!bSel.value;if([...mSel.options].some(o=>o.value===keep))mSel.value=keep}
+for(const p of['h','s']){$(`#${p}-brand`).innerHTML=opts(brandList,'Все марки');$(`#${p}-city`).innerHTML=opts(CITIES,'Весь Казахстан');fillModels($(`#${p}-brand`),$(`#${p}-model`),'Все модели');$(`#${p}-brand`).addEventListener('change',()=>fillModels($(`#${p}-brand`),$(`#${p}-model`),'Все модели'))}
+$('#s-body').innerHTML=opts(Object.entries(BODY),'Любой');$('#s-trans').innerHTML=opts(TRANS,'Любая');$('#s-fuel').innerHTML=opts(FUEL,'Любое');$('#s-drive').innerHTML=opts(DRIVE,'Любой');
+$('#p-brand').innerHTML=opts(brandList,'Выберите марку');fillModels($('#p-brand'),$('#p-model'),'Выберите модель');$('#p-brand').addEventListener('change',()=>{fillModels($('#p-brand'),$('#p-model'),'Выберите модель');const m=BRANDS[$('#p-brand').value]?.[0];if(m)$('#p-body').value=m[1]});
+$('#p-model').addEventListener('change',()=>{const m=(BRANDS[$('#p-brand').value]||[]).find(x=>x[0]===$('#p-model').value);if(m){$('#p-body').value=m[1];if(!$('#p-eng').value)$('#p-eng').value=m[3];$('#p-drive').value=m[4]?'Полный':'Передний'}});
+$('#p-body').innerHTML=opts(Object.entries(BODY));$('#p-trans').innerHTML=opts(TRANS);$('#p-fuel').innerHTML=opts(FUEL);$('#p-drive').innerHTML=opts(DRIVE);$('#p-color').innerHTML=opts(COLORS.map(c=>c[0]));$('#p-city').innerHTML=opts(CITIES,'Выберите город');
+
+/* ---------- поиск ---------- */
+const F=['q','cat','brand','model','city','ymin','ymax','pmin','pmax','mil','body','trans','fuel','drive','cust'];
+const fv=k=>{const e=$('#s-'+k);return e.type==='checkbox'?e.checked:e.value.trim()};
+let page=1;const PER=12;
+function filtered(){
+ const f=Object.fromEntries(F.map(k=>[k,fv(k)])),q=f.q.toLowerCase();
+ let r=all().filter(a=>(!q||`${a.brand} ${a.model} ${a.city} ${a.desc}`.toLowerCase().includes(q))&&(!f.brand||a.brand===f.brand)&&(!f.model||a.model===f.model)&&(!f.city||a.city===f.city)
+  &&(!f.ymin||a.year>=+f.ymin)&&(!f.ymax||a.year<=+f.ymax)&&(!f.pmin||a.price>=+f.pmin)&&(!f.pmax||a.price<=+f.pmax)&&(!f.mil||a.mileage<=+f.mil)
+  &&(!f.cat||a.cat===f.cat)&&(!f.body||a.body===f.body)&&(!f.trans||a.trans===f.trans)&&(!f.fuel||a.fuel===f.fuel)&&(!f.drive||a.drive===f.drive)&&(!f.cust||a.custom));
+ const s=$('#s-sort').value;
+ const cmp={new:(a,b)=>b.date-a.date,cheap:(a,b)=>a.price-b.price,dear:(a,b)=>b.price-a.price,year:(a,b)=>b.year-a.year,mil:(a,b)=>a.mileage-b.mileage}[s];
+ return r.sort(cmp);
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+function renderSearch(){
+ const r=filtered(),pages=Math.max(1,Math.ceil(r.length/PER));page=Math.min(page,pages);
+ const t=[fv('brand'),fv('model')].filter(Boolean).join(' ');
+ $('#rcount').textContent=`${t||'Все автомобили'}: ${r.length} ${plural(r.length,'объявление','объявления','объявлений')}`;
+ $('#results').innerHTML=r.length?r.slice((page-1)*PER,page*PER).map(row).join(''):'<div class="empty">По этим условиям ничего не нашлось. Попробуйте расширить фильтры.</div>';
+ $('#pages').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button data-page="${i+1}" class="${i+1===page?'on':''}">${i+1}</button>`).join(''):'';
+}
+$('#sform').addEventListener('input',()=>{page=1;renderSearch()});
+$('#sform').addEventListener('submit',e=>e.preventDefault());
+$('#s-sort').addEventListener('change',renderSearch);
+$('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){page=+b.dataset.page;renderSearch();$('#v-search').scrollIntoView()}});
+function resetFilters(){for(const k of F){const e=$('#s-'+k);if(e.type==='checkbox')e.checked=false;else e.value=''}fillModels($('#s-brand'),$('#s-model'),'Все модели')}
+$('#s-reset').addEventListener('click',()=>{resetFilters();page=1;renderSearch()});
+
+/* ---------- главная ---------- */
+function homeCount(){
+ const b=$('#h-brand').value,m=$('#h-model').value,c=$('#h-city').value,y1=+$('#h-ymin').value||0,y2=+$('#h-ymax').value||1e9,p1=+$('#h-pmin').value||0,p2=+$('#h-pmax').value||1e15;
+ const n=all().filter(a=>(!b||a.brand===b)&&(!m||a.model===m)&&(!c||a.city===c)&&a.year>=y1&&a.year<=y2&&a.price>=p1&&a.price<=p2).length;
+ $('#h-go').textContent=`Показать ${n} ${plural(n,'объявление','объявления','объявлений')}`;
+}
+$('#hform').addEventListener('input',homeCount);$('#hform').addEventListener('change',homeCount);
+$('#hform').addEventListener('submit',e=>{e.preventDefault();resetFilters();
+ for(const k of['brand','city','ymin','ymax','pmin','pmax'])$('#s-'+k).value=$('#h-'+k).value;
+ fillModels($('#s-brand'),$('#s-model'),'Все модели');$('#s-model').value=$('#h-model').value;page=1;location.hash='search'});
+function renderHome(){
+ const A=all(),cnt={};A.forEach(a=>cnt[a.brand]=(cnt[a.brand]||0)+1);
+ $('#brands').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<button data-brand="${esc(b)}">${esc(b)}<small>${n}</small></button>`).join('');
+ $('#superGrid').innerHTML=A.filter(a=>a.cat==='super').slice(0,5).map(card).join('');
+ $('#retroGrid').innerHTML=A.filter(a=>a.cat==='retro').sort((a,b)=>a.year-b.year).slice(0,5).map(card).join('');
+ $('#hotGrid').innerHTML=A.filter(a=>a.hot&&!a.cat).slice(0,8).map(card).join('');
+ $('#newGrid').innerHTML=A.filter(a=>!a.cat).sort((a,b)=>b.date-a.date).slice(0,8).map(card).join('');
+ const cities=new Set(A.map(a=>a.city)).size,newToday=A.filter(a=>ago(a.date).startsWith('Сегодня')).length;
+ $('#stats').innerHTML=`<div><b>${A.length}</b>объявлений</div><div><b>${newToday}</b>новых сегодня</div><div><b>${cities}</b>городов</div>`;
+ $('#heroart').innerHTML='<img src="img/lexus-lx-cut.webp" alt="Lexus LX 570">';
+ homeCount();
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){resetFilters();$('#s-cat').value=c.dataset.cat;page=1}});
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;resetFilters();$('#s-brand').value=b.dataset.brand;fillModels($('#s-brand'),$('#s-model'),'Все модели');page=1;location.hash='search'});
+
+/* ---------- страница объявления ---------- */
+function renderAd(id){
+ const a=byId(id);
+ if(!a){$('#adBox').innerHTML='<div class="empty">Объявление не найдено или снято с продажи. <a class="credit" href="#search">Перейти к поиску</a></div>';return}
+ a.views++;
+ const S=slides(a),isMine=mine.some(m=>m.id===a.id);
+ const specs=[['Город',a.city],['Кузов',BODY[a.body]],['Объём двигателя',a.engine?a.engine.toFixed(1)+' л ('+a.fuel.toLowerCase()+')':a.fuel],['Пробег',num(a.mileage)+' км'],['Коробка передач',a.trans],['Привод',a.drive],['Руль',a.right?'Справа':'Слева'],['Цвет',a.color],['Растаможен в Казахстане',a.custom?'Да':'Нет']];
+ const sim=all().filter(b=>b.id!==a.id&&(b.brand===a.brand||b.body===a.body)&&Math.abs(b.price-a.price)<a.price*.4).sort((x,y)=>(y.brand===a.brand)-(x.brand===a.brand)).slice(0,4);
+ $('#adBox').innerHTML=`<div class="crumbs"><a href="#home">Главная</a> › <a href="#search" data-crumb="">Легковые</a> › <a href="#search" data-crumb="${esc(a.brand)}">${esc(a.brand)}</a> › ${esc(a.model)}</div>
+ <div class="adhead"><h1>${esc(a.brand)} ${esc(a.model)}, ${a.year} г.</h1><span class="meta">№ ${a.id} · ${ago(a.date)} · ${num(a.views)} просмотров</span></div>
+ <div class="alayout"><div>
+  <div class="gal"><div class="slides" id="slides" tabindex="0" aria-label="Фотографии">${S.map(s=>`<div>${s}</div>`).join('')}</div>
+  ${S.length>1?'<button class="gnav gprev" id="gprev" aria-label="Предыдущее фото">‹</button><button class="gnav gnext" id="gnext" aria-label="Следующее фото">›</button>':''}</div>
+  <p class="note" style="margin:6px 0 0">${credit(a)}</p><div class="thumbs" id="thumbs">${S.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Фото ${i+1}">${s.replace(/id="g/g,'id="t').replace(/url\(#g/g,'url(#t')}</button>`).join('')}</div>
+  <div class="panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:22px">Описание</h2><p style="margin:0;white-space:pre-line">${esc(a.desc)||'Продавец не добавил описание.'}</p></div>
+  <div class="panel"><h2 style="margin:0 0 12px;font-size:22px">Кредитный калькулятор</h2>
+   <form class="calc" id="calc"><label>Стоимость, ₸<input id="c-price" type="number" inputmode="numeric" value="${a.price}"></label>
+   <label>Первый взнос, %<select id="c-first">${[0,10,20,30,40,50].map(v=>`<option value="${v}"${v===20?' selected':''}>${v}%</option>`).join('')}</select></label>
+   <label>Срок<select id="c-term">${[12,24,36,48,60,84].map(v=>`<option value="${v}"${v===60?' selected':''}>${v} мес.</option>`).join('')}</select></label>
+   <div class="res" id="c-res"></div></form><p class="note" style="margin:8px 0 0">Ставка 19,9% годовых, расчёт примерный.</p></div>
+ </div><aside>
+  <div class="panel"><div class="bigprice">${money(a.price)}</div><div class="credit">В кредит от ${money(monthly(a.price))}/мес</div>
+   <dl class="specs" style="margin-top:14px">${specs.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+  <div class="panel"><div class="seller"><div class="ava">${esc(a.seller.replace(/^Авто\S+ «/,'')[0])}</div><div><b>${esc(a.seller)}</b><div class="meta">${/Авто/.test(a.seller)?'Автосалон':'Частное лицо'} · ${esc(a.city)}</div></div></div>
+   <div class="stack-btn"><button class="btn" id="phoneBtn">${esc(a.phone.slice(0,7))} ••• •• •• · Показать</button>
+   <button class="btn ghost" data-fav="${a.id}" aria-pressed="${favs.has(a.id)}">${favs.has(a.id)?'♥ В избранном':'♡ В избранное'}</button>
+   ${isMine?`<button class="btn ghost" data-del="${a.id}">Снять с продажи</button>`:''}</div></div>
+ </aside></div>
+ ${sim.length?`<h2>Похожие объявления</h2><div class="grid">${sim.map(card).join('')}</div>`:''}`;
+ const sl=$('#slides'),go=d=>{const i=Math.round(sl.scrollLeft/sl.clientWidth)+d,n=S.length;const j=(i+n)%n;sl.scrollTo({left:j*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ $('#gprev')?.addEventListener('click',()=>go(-1));$('#gnext')?.addEventListener('click',()=>go(1));
+ sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll('#thumbs button').forEach((b,k)=>b.classList.toggle('on',k===i))},{passive:true});
+ $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sl.scrollTo({left:+b.dataset.i*sl.clientWidth})});
+ $('#phoneBtn').addEventListener('click',e=>{e.currentTarget.textContent=a.phone+' (демо-номер)'});
+ const calc=()=>{const p=+$('#c-price').value||0,f=+$('#c-first').value/100,n=+$('#c-term').value,m=monthly(p,f,n);
+  $('#c-res').innerHTML=`<div><span class="meta">Ежемесячно</span><b>${money(m)}</b></div><div><span class="meta">Первый взнос</span><b>${money(p*f)}</b></div><div><span class="meta">Переплата</span><b>${money(Math.max(0,m*n-p*(1-f)))}</b></div>`};
+ $('#calc').addEventListener('input',calc);$('#calc').addEventListener('submit',e=>e.preventDefault());calc();
+}
+$('#adBox').addEventListener('click',e=>{const c=e.target.closest('[data-crumb]');if(c){resetFilters();$('#s-brand').value=c.dataset.crumb;fillModels($('#s-brand'),$('#s-model'),'Все модели');page=1}});
+
+/* ---------- избранное и мои ---------- */
+const favN=()=>{$('#favCount').textContent=favs.size};
+function renderFav(){const l=all().filter(a=>favs.has(a.id));$('#favGrid').innerHTML=l.length?l.map(card).join(''):'<div class="empty">Здесь появятся объявления, которые вы отметите сердечком.</div>'}
+function renderMy(){$('#myGrid').innerHTML=mine.length?mine.map(card).join(''):'<div class="empty">У вас пока нет объявлений. <a class="credit" href="#sell">Подать объявление</a></div>'}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');
+ if(f){e.preventDefault();const id=+f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);store.set('zh_fav',[...favs]);favN();
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{const on=favs.has(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(b.classList.contains('btn'))b.textContent=on?'♥ В избранном':'♡ В избранное'});
+  if(location.hash==='#fav')renderFav();return}
+ const d=e.target.closest('[data-del]');
+ if(d){const id=+d.dataset.del;if(d.dataset.sure){mine=mine.filter(a=>a.id!==id);store.set('zh_ads',mine);toast('Объявление снято с продажи');location.hash='my'}else{d.dataset.sure=1;d.textContent='Нажмите ещё раз, чтобы снять'}}
+});
+const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',3500)};
+
+/* ---------- подача объявления ---------- */
+let pics=[];
+$('#p-photos').addEventListener('change',async e=>{
+ const files=[...e.target.files].slice(0,6);pics=[];
+ for(const f of files){try{const img=await createImageBitmap(f),k=Math.min(1,800/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);pics.push(c.toDataURL('image/jpeg',.72))}catch{}}
+ $('#p-prev').innerHTML=pics.map(p=>`<img src="${p}" alt="">`).join('');
+});
+$('#pform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const req=['p-brand','p-model','p-year','p-price','p-mil','p-city','p-name','p-phone'];let bad=[];
+ req.forEach(i=>{const el=$('#'+i),ok=el.value.trim()!==''&&el.checkValidity();el.classList.toggle('err',!ok);if(!ok)bad.push(el)});
+ const ph=$('#p-phone').value.replace(/\D/g,'');if(ph.length<10){$('#p-phone').classList.add('err');bad.push($('#p-phone'))}
+ if(bad.length){$('#p-msg').textContent='Заполните обязательные поля, отмеченные красным.';bad[0].focus();return}
+ const col=COLORS.find(c=>c[0]===$('#p-color').value)||COLORS[0];
+ const a={id:Date.now()%1e9,brand:$('#p-brand').value,model:$('#p-model').value,body:$('#p-body').value,year:+$('#p-year').value,price:+$('#p-price').value,mileage:+$('#p-mil').value,
+  engine:+$('#p-eng').value||0,trans:$('#p-trans').value,fuel:$('#p-fuel').value,drive:$('#p-drive').value,color:col[0],hex:col[1],city:$('#p-city').value,custom:$('#p-cust').checked,right:$('#p-right').checked,
+  date:Date.now(),views:0,hot:false,seller:$('#p-name').value.trim(),phone:$('#p-phone').value.trim(),desc:$('#p-desc').value.trim(),photos:pics};
+ mine.unshift(a);
+ if(!store.set('zh_ads',mine)){a.photos=[];store.set('zh_ads',mine)}
+ $('#pform').reset();$('#p-prev').innerHTML='';pics=[];$('#p-msg').textContent='';fillModels($('#p-brand'),$('#p-model'),'Выберите модель');
+ toast('Объявление опубликовано');location.hash='ad-'+a.id;
+});
+
+/* ---------- маршруты ---------- */
+function route(){
+ const h=location.hash.slice(1)||'home',m=h.match(/^ad-(\d+)$/),v=m?'ad':(['home','search','sell','fav','my'].includes(h)?h:'home');
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='ad'&&a.dataset.v==='search')));
+ ({home:renderHome,search:renderSearch,fav:renderFav,my:renderMy,ad:()=>renderAd(+m[1]),sell:()=>{}})[v]();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#results',filtered().map(a=>({'Объявление':a.brand+' '+a.model,'Год':a.year,'Цена, ₸':a.price,'Пробег, км':a.mileage,'Город':a.city,'Характеристики':specsLine(a)}))));
+if(matchMedia('(max-width:900px)').matches)document.querySelector('.filters-wrap').open=false;
+favN();route();
+$('#bulbs').innerHTML=Array.from({length:40},(_,i)=>`<i style="--c:${['#e53935','#ffd000','#1e88e5','#43a047'][i%4]};--d:${(i%4)*.35}s"></i>`).join('');
+$('#snow').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${6+(i*13)%9}s;--w:${(i*7)%10}s;--s:${3+(i%4)*2}px"></i>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
